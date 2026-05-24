@@ -105,8 +105,7 @@ const App: React.FC = () => {
   };
 
   const handleAdminAccess = () => {
-      setCurrentView('admin-login');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.location.href = '/admin';
   };
 
   const handleNavigation = (viewId: string) => {
@@ -138,26 +137,6 @@ const App: React.FC = () => {
               break;
       }
   };
-
-  // Admin View Rendering
-  if (currentView === 'admin-login') {
-      return (
-        <div className="min-h-screen flex flex-col bg-stone-50">
-            <Header onNavigate={handleNavigation} />
-            <AdminLogin onLoginSuccess={() => setCurrentView('admin-dashboard')} onCancel={() => setCurrentView('home')} />
-            <Footer onAdminClick={handleAdminAccess} />
-        </div>
-      );
-  }
-
-  if (currentView === 'admin-dashboard') {
-      return (
-         <div className="min-h-screen flex flex-col bg-stone-50">
-            <Header onNavigate={handleNavigation} />
-            <AdminDashboard onExit={() => setCurrentView('home')} />
-         </div>
-      );
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50">
