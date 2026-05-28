@@ -1,5 +1,6 @@
-
 import { Ticket } from '../types';
+
+const STORAGE_KEY = 'kinship_tickets_db';
 
 const TICKETS_DATA: Ticket[] = [
     {
@@ -77,13 +78,39 @@ const TICKETS_DATA: Ticket[] = [
 ];
 
 export const getTickets = (): Ticket[] => {
-    return TICKETS_DATA;
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(TICKETS_DATA));
+        return TICKETS_DATA;
+    }
+    return JSON.parse(stored);
+};
+
+export const addTicket = (ticket: Ticket): void => {
+    const tickets = getTickets();
+    tickets.push(ticket);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+};
+
+export const updateTicket = (updatedTicket: Ticket): void => {
+    const tickets = getTickets();
+    const index = tickets.findIndex(t => t.id === updatedTicket.id);
+    if (index !== -1) {
+        tickets[index] = updatedTicket;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
+    }
+};
+
+export const deleteTicket = (id: string): void => {
+    const tickets = getTickets().filter(t => t.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tickets));
 };
 
 export const findMatchingTicket = (activityName: string): Ticket | undefined => {
     const lowerActivity = activityName.toLowerCase();
+    const tickets = getTickets();
     
-    return TICKETS_DATA.find(ticket => {
+    return tickets.find(ticket => {
         const lowerTicket = ticket.title.toLowerCase();
         
         // Exact substring match

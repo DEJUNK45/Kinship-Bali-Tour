@@ -134,3 +134,12 @@ export const deleteVehicle = (id: string): void => {
     const vehicles = getVehicles().filter(v => v.id !== id);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicles));
 };
+
+export const updateVehicle = (updatedVehicle: Vehicle): void => {
+    const vehicles = getVehicles();
+    const index = vehicles.findIndex(v => v.id === updatedVehicle.id);
+    if (index !== -1) {
+        vehicles[index] = updatedVehicle;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicles));
+    }
+};
